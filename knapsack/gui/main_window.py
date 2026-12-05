@@ -22,26 +22,36 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from knapsack_ga.data_io import DataFormatError, ParsedData, format_number, parse_number, read_text_file, save_csv
-from knapsack_ga.exact import solve_exact
-from knapsack_ga.gui.chart_widget import FitnessChart
-from knapsack_ga.gui.import_dialog import FILE_FILTER, ImportDialog
-from knapsack_ga.gui.items_table import ItemsTable
-from knapsack_ga.gui.params_panel import ParamsPanel
-from knapsack_ga.gui.results_panel import ResultsPanel
-from knapsack_ga.gui.roulette_widget import RoulettePanel
-from knapsack_ga.gui.steps_panel import StepsPanel
-from knapsack_ga.gui.worker import GAWorker
-from knapsack_ga.models import GAParams, GAResult, GenerationStats, KnapsackProblem, SelectionTrace, StepTrace
-from knapsack_ga.validation import validate_params, validate_problem
+from knapsack.data_io import DataFormatError, ParsedData, format_number, parse_number, read_text_file, save_csv
+from knapsack.exact import solve_exact
+from knapsack.gui.chart_widget import FitnessChart
+from knapsack.gui.import_dialog import FILE_FILTER, ImportDialog
+from knapsack.gui.items_table import ItemsTable
+from knapsack.gui.params_panel import ParamsPanel
+from knapsack.gui.results_panel import ResultsPanel
+from knapsack.gui.roulette_widget import RoulettePanel
+from knapsack.gui.steps_panel import StepsPanel
+from knapsack.gui.worker import AlgorithmWorker
+from knapsack.models import (
+    AlgorithmParams,
+    AlgorithmResult,
+    GenerationStats,
+    KnapsackProblem,
+    SelectionTrace,
+    StepTrace,
+)
+from knapsack.validation import validate_params, validate_problem
 
 INVALID_STYLE = "background-color: #f6c9c9;"  # pole z błędną wartością
 
 
 def samples_dir() -> Path:
-    """Katalog zbiorów przykładowych: obok pliku .exe (paczka PyInstaller) albo w katalogu projektu."""
+    """Katalog zbiorów przykładowych: obok pliku .exe, wewnątrz jednoplikowego .exe albo w katalogu projektu."""
     if getattr(sys, "frozen", False):
-        return Path(sys.executable).parent / "samples"
+        beside_exe = Path(sys.executable).parent / "samples"
+        if beside_exe.is_dir():  # wersja folderowa: samples/ skopiowany obok .exe
+            return beside_exe
+        return Path(sys._MEIPASS) / "samples"  # wersja jednoplikowa: dane rozpakowane razem z programem
     return Path(__file__).resolve().parents[2] / "samples"
 
 
@@ -49,19 +59,19 @@ class MainWindow(QMainWindow):
     """U góry dane (ItemsTable + pojemność) i parametry (ParamsPanel), na dole wynik (ResultsPanel)
     i wykres (FitnessChart).
 
-    Uruchom: odczyt tabeli -> validate_problem / validate_params -> start GAWorker w QThread.
+    Uruchom: odczyt tabeli -> validate_problem / validate_params -> start AlgorithmWorker w QThread.
     """
 
-    run_finished = pyqtSignal(object)  # GAResult — po wyświetleniu wyniku (testy interfejsu)
+    run_finished = pyqtSignal(object)  # AlgorithmResult — po wyświetleniu wyniku (testy interfejsu)
 
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("Problem plecakowy — algorytm genetyczny")
         self._thread: QThread | None = None
-        self._worker: GAWorker | None = None
+        self._worker: AlgorithmWorker | None = None
         self._run_problem: KnapsackProblem | None = None  # dane i parametry trwającego przebiegu
-        self._run_params: GAParams | None = None
-        self._last: tuple[GAResult, KnapsackProblem] | None = None  # ostatni wynik — do porównania z optimum
+        self._run_params: AlgorithmParams | None = None
+        self._last: tuple[AlgorithmResult, KnapsackProblem] | None = None  # ostatni wynik — do porównania z optimum
 
         self.data_box = self._build_data_box()
         self.results = ResultsPanel()
@@ -295,7 +305,7 @@ class MainWindow(QMainWindow):
         self._set_running(True)
         self._thread = QThread(self)
         self._traces, self._steps = [], []
-        self._worker = GAWorker(problem, params, record_selection=True, record_steps=True)
+        self._worker = AlgorithmWorker(problem, params, record_selection=True, record_steps=True)
         self._worker.moveToThread(self._thread)
         self._thread.started.connect(self._worker.run)
         self._worker.progress.connect(self._on_progress)
@@ -326,7 +336,7 @@ class MainWindow(QMainWindow):
     def _on_steps(self, batch: list[StepTrace]) -> None:
         self._steps.extend(batch)  # widok „Krok po kroku” dostaje pokolenia po zakończeniu przebiegu
 
-    def _on_finished(self, result: GAResult) -> None:
+    def _on_finished(self, result: AlgorithmResult) -> None:
         problem, params = self._run_problem, self._run_params
         self.chart.set_history(result.history)
         self.results.show_result(result, problem, params)

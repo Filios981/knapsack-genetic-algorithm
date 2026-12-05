@@ -2,8 +2,8 @@
 
 import pytest
 
-from knapsack_ga.gui.steps_report import step_report_html
-from knapsack_ga.models import GAParams, MutationMethod, MutationTrace, PairTrace, StepTrace
+from knapsack.gui.steps_report import step_report_html
+from knapsack.models import AlgorithmParams, MutationMethod, MutationTrace, PairTrace, StepTrace
 
 # Zbiór p02-5-items.csv (conftest: p02_problem): wagi 12, 7, 11, 8, 9; wartości 24, 13, 23, 15, 16; W = 26.
 # Populacja: 11000 (waga 19, F = 37), 00110 (19, 38), 10001 (21, 40) — ΣF = 115.
@@ -28,7 +28,7 @@ STEP = StepTrace(
 
 @pytest.fixture
 def html(p02_problem) -> str:
-    return step_report_html(STEP, p02_problem, GAParams(population_size=3))
+    return step_report_html(STEP, p02_problem, AlgorithmParams(population_size=3))
 
 
 def test_all_six_stages_are_shown(html):
@@ -61,6 +61,6 @@ def test_per_gene_mutation_and_no_repair(p02_problem):
         **{**STEP.__dict__, "mutations": (MutationTrace(None, ()),) * 3, "mutated": STEP.offspring},
     )
     step = StepTrace(**{**step.__dict__, "new_population": STEP.offspring, "new_fitnesses": (70.0, 23.0, 40.0)})
-    html = step_report_html(step, p02_problem, GAParams(mutation_method=MutationMethod.PER_GENE))
+    html = step_report_html(step, p02_problem, AlgorithmParams(mutation_method=MutationMethod.PER_GENE))
     assert "na gen" in html
     assert "Żaden potomek nie przekracza pojemności" in html

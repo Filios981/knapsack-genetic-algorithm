@@ -1,7 +1,7 @@
 """Testy wagi, wartości i dopuszczalności."""
 
-from knapsack_ga.ga.fitness import fitness, is_feasible, total_value, total_weight
-from knapsack_ga.models import Item, KnapsackProblem
+from knapsack.genetic.fitness import fitness, is_feasible, total_value, total_weight
+from knapsack.models import Item, KnapsackProblem
 
 
 def test_weight_and_value_of_optimal_chromosome(p02_problem):

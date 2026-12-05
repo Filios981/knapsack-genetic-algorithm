@@ -2,7 +2,7 @@
 
 import random
 
-from knapsack_ga.ga.crossover import crossover_population, one_point_crossover
+from knapsack.genetic.crossover import crossover_population, one_point_crossover
 
 
 def test_children_swap_tails_after_the_same_cut_point():

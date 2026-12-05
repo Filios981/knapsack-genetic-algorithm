@@ -1,6 +1,6 @@
 """Most między procesem obliczeń a oknem: QThread odbiera wiadomości i emituje sygnały Qt.
 
-Algorytm liczy się w osobnym procesie (knapsack_ga/background.py). Wątek QThread tylko czeka na
+Algorytm liczy się w osobnym procesie (knapsack/background.py). Wątek QThread tylko czeka na
 wiadomości z kolejki — czekanie odbywa się poza kodem Pythona, więc nie zabiera oknu czasu.
 """
 
@@ -9,18 +9,18 @@ import queue
 
 from PyQt6.QtCore import QObject, pyqtSignal, pyqtSlot
 
-from knapsack_ga.background import FAILED, FINISHED, PROGRESS, SELECTION, STEPS, run_in_process
-from knapsack_ga.models import GAParams, KnapsackProblem
+from knapsack.background import FAILED, FINISHED, PROGRESS, SELECTION, STEPS, run_in_process
+from knapsack.models import AlgorithmParams, KnapsackProblem
 
 POLL_TIMEOUT_S = 0.2  # co tyle sprawdzane jest, czy proces obliczeń nie zakończył się bez wyniku
 
 
-class GAWorker(QObject):
+class AlgorithmWorker(QObject):
     """Przenoszony do QThread przez MainWindow; `run` wywoływane sygnałem QThread.started.
 
     Uruchamia proces obliczeń i zamienia jego wiadomości na sygnały: `progress` (lista GenerationStats
     od poprzedniej paczki), `selection` (lista SelectionTrace — tylko gdy `record_selection`, dla animacji
-    koła), `steps` (lista StepTrace — tylko gdy `record_steps`, widok „Krok po kroku”), `finished` (GAResult),
+    koła), `steps` (lista StepTrace — tylko gdy `record_steps`, widok „Krok po kroku”), `finished` (AlgorithmResult),
     `failed` (komunikat). `request_stop()` ustawia zdarzenie sprawdzane
     przez algorytm przed każdym pokoleniem.
     """
@@ -28,11 +28,15 @@ class GAWorker(QObject):
     progress = pyqtSignal(object)  # list[GenerationStats]
     selection = pyqtSignal(object)  # list[SelectionTrace]
     steps = pyqtSignal(object)  # list[StepTrace]
-    finished = pyqtSignal(object)  # GAResult
+    finished = pyqtSignal(object)  # AlgorithmResult
     failed = pyqtSignal(str)  # komunikat błędu
 
     def __init__(
-        self, problem: KnapsackProblem, params: GAParams, record_selection: bool = False, record_steps: bool = False
+        self,
+        problem: KnapsackProblem,
+        params: AlgorithmParams,
+        record_selection: bool = False,
+        record_steps: bool = False,
     ) -> None:
         super().__init__()
         self._problem = problem

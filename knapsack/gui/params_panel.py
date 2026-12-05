@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from knapsack_ga.models import GAParams, MutationMethod, RepairMethod
+from knapsack.models import AlgorithmParams, MutationMethod, RepairMethod
 
 MAX_COUNT = 1_000_000  # górna granica pól N, G_max, G_s — praktycznie bez ograniczeń
 
@@ -46,7 +46,7 @@ def _count_box(minimum: int, step: int) -> QSpinBox:
 
 
 class ParamsPanel(QGroupBox):
-    """Pola parametrów; `get_params()` zwraca GAParams, `restore_defaults()` przywraca wartości z GAParams()."""
+    """Pola parametrów; `get_params()` zwraca AlgorithmParams, `restore_defaults()` przywraca domyślne."""
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__("Parametry algorytmu", parent)
@@ -109,7 +109,7 @@ class ParamsPanel(QGroupBox):
         self.restore_defaults()
 
     def restore_defaults(self) -> None:
-        defaults = GAParams()
+        defaults = AlgorithmParams()
         self.population.setValue(defaults.population_size)
         self.crossover.setValue(defaults.crossover_prob)
         self.mutation.setValue(defaults.mutation_prob)
@@ -119,9 +119,9 @@ class ParamsPanel(QGroupBox):
         self.repair.setCurrentIndex(self.repair.findData(defaults.repair_method))
         self.seed.clear()
 
-    def get_params(self) -> GAParams:
+    def get_params(self) -> AlgorithmParams:
         seed_text = self.seed.text().strip()
-        return GAParams(
+        return AlgorithmParams(
             population_size=self.population.value(),
             crossover_prob=self.crossover.value(),
             mutation_prob=self.mutation.value(),

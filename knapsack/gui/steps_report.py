@@ -4,9 +4,9 @@ Funkcja step_report_html tworzy HTML z zapisu StepTrace — bez Qt, więc da si�
 Wszystkie liczby pochodzą z przebiegu algorytmu (to samo ziarno = te same tabele). Numeracja od 1.
 """
 
-from knapsack_ga.data_io import format_number
-from knapsack_ga.ga.selection import cumulative_sums, wheel_widths
-from knapsack_ga.models import GAParams, KnapsackProblem, MutationMethod, RepairMethod, StepTrace
+from knapsack.data_io import format_number
+from knapsack.genetic.selection import cumulative_sums, wheel_widths
+from knapsack.models import AlgorithmParams, KnapsackProblem, MutationMethod, RepairMethod, StepTrace
 
 MUTATION_COLOR = "#c62828"  # zanegowany gen — na czerwono, jak na slajdach z zajęć
 TABLE = '<table border="1" cellspacing="0" cellpadding="3">'
@@ -79,7 +79,7 @@ def _selection_section(trace: StepTrace) -> str:
     )
 
 
-def _crossover_section(trace: StepTrace, params: GAParams) -> str:
+def _crossover_section(trace: StepTrace, params: AlgorithmParams) -> str:
     parents = [trace.population[index] for index in trace.selected]
     numbers = [index + 1 for index in trace.selected]
     rows = []
@@ -129,7 +129,7 @@ def _mark_genes(bits: str, positions: tuple[int, ...]) -> str:
     return _bits(marked)
 
 
-def _mutation_section(trace: StepTrace, params: GAParams) -> str:
+def _mutation_section(trace: StepTrace, params: AlgorithmParams) -> str:
     p_m = _number(params.mutation_prob)
     per_individual = params.mutation_method is MutationMethod.PER_INDIVIDUAL
     rows = []
@@ -158,7 +158,7 @@ def _mutation_section(trace: StepTrace, params: GAParams) -> str:
     )
 
 
-def _repair_section(trace: StepTrace, problem: KnapsackProblem, params: GAParams) -> str:
+def _repair_section(trace: StepTrace, problem: KnapsackProblem, params: AlgorithmParams) -> str:
     method = (
         "zachłanna — wyjmowane przedmioty o najmniejszym stosunku wartości do wagi"
         if params.repair_method is RepairMethod.GREEDY
@@ -204,7 +204,7 @@ def _new_population_section(trace: StepTrace, problem: KnapsackProblem) -> str:
     )
 
 
-def step_report_html(trace: StepTrace, problem: KnapsackProblem, params: GAParams) -> str:
+def step_report_html(trace: StepTrace, problem: KnapsackProblem, params: AlgorithmParams) -> str:
     """Całe pokolenie trace.generation -> trace.generation + 1 jako HTML (dla QTextBrowser albo pliku)."""
     return "".join(
         [

@@ -3,8 +3,8 @@
 import math
 from dataclasses import dataclass
 
-from knapsack_ga.ga.fitness import WEIGHT_TOLERANCE, total_weight
-from knapsack_ga.models import KnapsackProblem
+from knapsack.genetic.fitness import WEIGHT_TOLERANCE, total_weight
+from knapsack.models import KnapsackProblem
 
 # Największa liczba komórek n * (W + 1), dla której liczymy optimum (ok. 20 MB pamięci, kilka sekund).
 MAX_CELLS = 20_000_000

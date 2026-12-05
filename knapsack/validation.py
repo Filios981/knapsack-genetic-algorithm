@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-from knapsack_ga.data_io import format_number
-from knapsack_ga.models import GAParams, KnapsackProblem
+from knapsack.data_io import format_number
+from knapsack.models import AlgorithmParams, KnapsackProblem
 
 # Ile numerów przedmiotów wymienić w jednym komunikacie, zanim zostanie skrócony „…”.
 _MAX_LISTED = 10
@@ -62,7 +62,7 @@ def validate_problem(problem: KnapsackProblem) -> ValidationReport:
     return ValidationReport(tuple(errors), tuple(warnings))
 
 
-def validate_params(params: GAParams) -> list[str]:
+def validate_params(params: AlgorithmParams) -> list[str]:
     """Komunikaty o parametrach spoza dopuszczalnych zakresów."""
     errors: list[str] = []
     if params.population_size < 2:

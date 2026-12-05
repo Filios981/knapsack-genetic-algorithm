@@ -4,14 +4,14 @@ from pathlib import Path
 
 from PyQt6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QPushButton, QSpinBox, QTextBrowser, QVBoxLayout, QWidget
 
-from knapsack_ga.gui.steps_report import step_report_html
-from knapsack_ga.models import GAParams, KnapsackProblem, StepTrace
+from knapsack.gui.steps_report import step_report_html
+from knapsack.models import AlgorithmParams, KnapsackProblem, StepTrace
 
 EMPTY_TEXT = "Uruchom algorytm — tu pojawi się wybrane pokolenie krok po kroku, jak w przykładzie z zajęć."
 
 
 class StepsPanel(QWidget):
-    """Wybór pokolenia i widok HTML (step_report_html). Zasilany listą StepTrace z sygnału GAWorker.steps
+    """Wybór pokolenia i widok HTML (step_report_html). Zasilany listą StepTrace z sygnału AlgorithmWorker.steps
     (`set_traces` po zakończeniu algorytmu, `clear` przed nowym przebiegiem).
     """
 
@@ -19,7 +19,7 @@ class StepsPanel(QWidget):
         super().__init__(parent)
         self._traces: list[StepTrace] = []
         self._problem: KnapsackProblem | None = None
-        self._params: GAParams | None = None
+        self._params: AlgorithmParams | None = None
 
         self.generation = QSpinBox()
         self.generation.setKeyboardTracking(False)
@@ -39,7 +39,7 @@ class StepsPanel(QWidget):
         layout.addWidget(self.view)
         self.clear()
 
-    def set_traces(self, traces: list[StepTrace], problem: KnapsackProblem, params: GAParams) -> None:
+    def set_traces(self, traces: list[StepTrace], problem: KnapsackProblem, params: AlgorithmParams) -> None:
         """Zapisane pokolenia (od 0); przy dużych N · n tylko pierwsze (limit zapisu)."""
         if not traces:
             self.clear()

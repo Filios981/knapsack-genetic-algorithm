@@ -1,4 +1,4 @@
-"""Uruchomienie run_ga w osobnym procesie — dla interfejsu (gui/worker.py).
+"""Uruchomienie run_algorithm w osobnym procesie — dla interfejsu (gui/worker.py).
 
 Wątki Pythona dzielą blokadę GIL: algorytm liczony w wątku obok okna zabierał oknu czas i interfejs
 przestawał reagować. Osobny proces ma własny interpreter, więc okno działa płynnie, a algorytm
@@ -10,8 +10,8 @@ import time
 from multiprocessing.queues import Queue
 from multiprocessing.synchronize import Event
 
-from knapsack_ga.ga.engine import run_ga
-from knapsack_ga.models import GAParams, GenerationStats, KnapsackProblem, SelectionTrace, StepTrace
+from knapsack.genetic.engine import run_algorithm
+from knapsack.models import AlgorithmParams, GenerationStats, KnapsackProblem, SelectionTrace, StepTrace
 
 # Statystyki pokoleń wysyłane paczkami najwyżej co 50 ms — okno nie potrzebuje częstszych aktualizacji.
 PROGRESS_INTERVAL_S = 0.05
@@ -26,19 +26,19 @@ MAX_RECORDED_STEP_GENES = 4_000_000
 PROGRESS = "progress"  # list[GenerationStats]
 SELECTION = "selection"  # list[SelectionTrace]
 STEPS = "steps"  # list[StepTrace]
-FINISHED = "finished"  # GAResult
+FINISHED = "finished"  # AlgorithmResult
 FAILED = "failed"  # str — komunikat błędu
 
 
 def run_in_process(  # noqa: PLR0913, PLR0917 — multiprocessing przekazuje argumenty pozycyjnie
     problem: KnapsackProblem,
-    params: GAParams,
+    params: AlgorithmParams,
     record_selection: bool,
     messages: Queue,
     stop: Event,
     record_steps: bool = False,
 ) -> None:
-    """Funkcja procesu obliczeń: run_ga z funkcjami zwrotnymi wysyłającymi wiadomości do okna."""
+    """Funkcja procesu obliczeń: run_algorithm z funkcjami zwrotnymi wysyłającymi wiadomości do okna."""
     progress: list[GenerationStats] = []
     selections: list[SelectionTrace] = []
     steps: list[StepTrace] = []
@@ -80,7 +80,7 @@ def run_in_process(  # noqa: PLR0913, PLR0917 — multiprocessing przekazuje arg
         return True
 
     try:
-        result = run_ga(
+        result = run_algorithm(
             problem,
             params,
             on_generation=on_generation,

@@ -6,9 +6,9 @@ import sys
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QApplication
 
-from knapsack_ga.data_io import parse_items_text, read_text_file
-from knapsack_ga.gui.main_window import MainWindow, samples_dir
-from knapsack_ga.models import GAResult, KnapsackProblem
+from knapsack.data_io import parse_items_text, read_text_file
+from knapsack.gui.main_window import MainWindow, samples_dir
+from knapsack.models import AlgorithmResult, KnapsackProblem
 
 PREFERRED_SIZE = (1280, 800)  # rozmiar okna do zrzutów ekranu
 AUTOTEST_SAMPLE = "p01-10-items.csv"  # optimum 309
@@ -42,7 +42,7 @@ def _start_autotest(app: QApplication, window: MainWindow) -> None:
     window.load_problem(KnapsackProblem(data.items, data.capacity))
     window.params_panel.seed.setText("1")
 
-    def finished(result: GAResult) -> None:
+    def finished(result: AlgorithmResult) -> None:
         app.exit(0 if result.total_value == AUTOTEST_OPTIMUM else 1)
 
     window.run_finished.connect(finished)

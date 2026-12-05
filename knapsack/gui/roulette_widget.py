@@ -20,10 +20,10 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from knapsack_ga.data_io import format_number
-from knapsack_ga.ga.selection import cumulative_sums
-from knapsack_ga.ga.selection import wheel_widths as slice_widths
-from knapsack_ga.models import SelectionTrace
+from knapsack.data_io import format_number
+from knapsack.genetic.selection import cumulative_sums
+from knapsack.genetic.selection import wheel_widths as slice_widths
+from knapsack.models import SelectionTrace
 
 # Wycinki na przemian w dwóch odcieniach niebieskiego — numer osobnika podaje etykieta, nie kolor;
 # wylosowany osobnik wyróżniony pomarańczowym.
@@ -48,7 +48,7 @@ def slice_bounds(fitnesses: tuple[float, ...]) -> list[tuple[float, float]]:
     """Granice wycinków w stopniach, liczone od wskaźnika zgodnie z ruchem wskazówek zegara.
 
     Osobnik j zajmuje [360 * S_(j-1) / S_N, 360 * S_j / S_N) — te same sumy skumulowane co w selekcji
-    (ga/selection.py), więc punkt r leży w wycinku osobnika wybranego dla tego r.
+    (genetic/selection.py), więc punkt r leży w wycinku osobnika wybranego dla tego r.
     """
     cumulative = cumulative_sums(slice_widths(fitnesses))
     total = cumulative[-1]
@@ -264,7 +264,7 @@ class RoulettePanel(QWidget):
     """Wybór pokolenia, przyciski „Zakręć raz” / „Zakręć wszystkie” / „Pomiń animację” / „Od początku”,
     szybkość, opis losowania i lista wybranych rodziców.
 
-    Zasilany listą SelectionTrace zebraną z sygnału GAWorker.selection (`set_traces` po zakończeniu
+    Zasilany listą SelectionTrace zebraną z sygnału AlgorithmWorker.selection (`set_traces` po zakończeniu
     algorytmu, `clear` przed nowym przebiegiem).
     """
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from knapsack_ga.models import Item, KnapsackProblem
+from knapsack.models import Item, KnapsackProblem
 
 SAMPLES_DIR = Path(__file__).resolve().parent.parent / "samples"
 

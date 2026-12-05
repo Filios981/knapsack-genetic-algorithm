@@ -7,8 +7,8 @@ from matplotlib.figure import Figure
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QWidget
 
-from knapsack_ga.data_io import format_number
-from knapsack_ga.models import GenerationStats
+from knapsack.data_io import format_number
+from knapsack.models import GenerationStats
 
 # (pole GenerationStats, opis w legendzie, kolor, grubość linii w punktach); kolory domyślne matplotlib
 SERIES = (

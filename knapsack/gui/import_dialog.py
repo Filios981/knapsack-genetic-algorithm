@@ -28,7 +28,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from knapsack_ga.data_io import (
+from knapsack.data_io import (
     ColumnRole,
     DataFormatError,
     ParsedData,
@@ -42,7 +42,7 @@ from knapsack_ga.data_io import (
     read_text_file,
     transpose,
 )
-from knapsack_ga.models import Item
+from knapsack.models import Item
 
 NUMERIC_ROLES = (ColumnRole.NUMBER, ColumnRole.WEIGHT, ColumnRole.VALUE, ColumnRole.SKIP)
 TEXT_ROLES = (ColumnRole.NAME, ColumnRole.SKIP)

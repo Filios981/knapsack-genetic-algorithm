@@ -15,15 +15,15 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from knapsack_ga.data_io import format_number
-from knapsack_ga.exact import ExactSolution, can_solve_exact
-from knapsack_ga.ga.fitness import WEIGHT_TOLERANCE
-from knapsack_ga.models import GAParams, GAResult, Item, KnapsackProblem, StopReason
+from knapsack.data_io import format_number
+from knapsack.exact import ExactSolution, can_solve_exact
+from knapsack.genetic.fitness import WEIGHT_TOLERANCE
+from knapsack.models import AlgorithmParams, AlgorithmResult, Item, KnapsackProblem, StopReason
 
 NO_EXACT_HINT = "Optimum jest liczone programowaniem dynamicznym tylko dla całkowitych wag i niezbyt dużej pojemności."
 
 
-def stop_reason_text(reason: StopReason, params: GAParams) -> str:
+def stop_reason_text(reason: StopReason, params: AlgorithmParams) -> str:
     """Powód zatrzymania z faktycznymi wartościami limitów, np. „brak poprawy przez 500 pokoleń”."""
     if reason is StopReason.STAGNATION:
         return f"brak poprawy przez {params.stagnation_limit} pokoleń"
@@ -88,7 +88,7 @@ class ResultsPanel(QGroupBox):
         self.compare_button.setEnabled(False)
         self.compare_button.setToolTip("")
 
-    def show_result(self, result: GAResult, problem: KnapsackProblem, params: GAParams) -> None:
+    def show_result(self, result: AlgorithmResult, problem: KnapsackProblem, params: AlgorithmParams) -> None:
         self.value_label.setText(f"Wartość plecaka: {format_number(result.total_value)}")
         self.weight_label.setText(
             f"Waga plecaka: {format_number(result.total_weight)} / {format_number(problem.capacity)}"
@@ -109,7 +109,7 @@ class ResultsPanel(QGroupBox):
         self.compare_button.setEnabled(exact_available)
         self.compare_button.setToolTip("" if exact_available else NO_EXACT_HINT)
 
-    def show_exact(self, solution: ExactSolution, result: GAResult) -> None:
+    def show_exact(self, solution: ExactSolution, result: AlgorithmResult) -> None:
         optimum = format_number(solution.total_value)
         if result.total_value >= solution.total_value - WEIGHT_TOLERANCE:
             text = f"Optimum (DP): {optimum} ✔ — wynik algorytmu genetycznego jest optymalny"

@@ -2,9 +2,9 @@
 
 import random
 
-from knapsack_ga.ga.fitness import is_feasible, total_weight
-from knapsack_ga.ga.repair import greedy_removal_order, greedy_repair, make_repair, repair
-from knapsack_ga.models import Item, KnapsackProblem, RepairMethod
+from knapsack.genetic.fitness import is_feasible, total_weight
+from knapsack.genetic.repair import greedy_removal_order, greedy_repair, make_repair, repair
+from knapsack.models import Item, KnapsackProblem, RepairMethod
 
 
 def test_feasible_chromosome_is_not_changed(p02_problem):

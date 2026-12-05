@@ -1,14 +1,14 @@
 """Naprawa osobników przekraczających pojemność.
 
 Stosowana po utworzeniu populacji początkowej oraz po krzyżowaniu i mutacji. Domyślnie naprawa zachłanna;
-naprawa losowa pozostaje do porównania — wybór parametrem `GAParams.repair_method`.
+naprawa losowa pozostaje do porównania — wybór parametrem `AlgorithmParams.repair_method`.
 """
 
 import random
 from collections.abc import Callable
 
-from knapsack_ga.ga.fitness import fits, total_weight
-from knapsack_ga.models import Chromosome, KnapsackProblem, RepairMethod
+from knapsack.genetic.fitness import fits, total_weight
+from knapsack.models import Chromosome, KnapsackProblem, RepairMethod
 
 
 def repair(chromosome: Chromosome, problem: KnapsackProblem, rng: random.Random) -> Chromosome:

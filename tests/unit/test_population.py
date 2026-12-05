@@ -2,10 +2,10 @@
 
 import random
 
-from knapsack_ga.ga.fitness import is_feasible
-from knapsack_ga.ga.population import initial_population, random_chromosome
-from knapsack_ga.ga.repair import make_repair
-from knapsack_ga.models import Item, KnapsackProblem, RepairMethod
+from knapsack.genetic.fitness import is_feasible
+from knapsack.genetic.population import initial_population, random_chromosome
+from knapsack.genetic.repair import make_repair
+from knapsack.models import Item, KnapsackProblem, RepairMethod
 
 
 def test_random_chromosome_has_binary_genes_of_given_length():

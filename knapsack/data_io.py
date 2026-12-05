@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from knapsack_ga.models import Item, KnapsackProblem
+from knapsack.models import Item, KnapsackProblem
 
 
 class DataFormatError(ValueError):

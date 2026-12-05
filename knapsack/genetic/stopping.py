@@ -1,6 +1,6 @@
 """Warunek zatrzymania: stagnacja lub limit pokoleń."""
 
-from knapsack_ga.models import StopReason
+from knapsack.models import StopReason
 
 
 class StopCondition:

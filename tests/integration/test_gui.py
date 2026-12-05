@@ -6,14 +6,14 @@ import pytest
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QDialog, QMessageBox
 
-from knapsack_ga.data_io import ColumnRole, DataFormatError, read_text_file
-from knapsack_ga.gui.chart_widget import FitnessChart
-from knapsack_ga.gui.import_dialog import ImportDialog
-from knapsack_ga.gui.items_table import NAME, VALUE, WEIGHT, ItemsTable
-from knapsack_ga.gui.main_window import MainWindow, samples_dir
-from knapsack_ga.gui.params_panel import ParamsPanel
-from knapsack_ga.gui.roulette_widget import FULL_TURNS, RoulettePanel, wheel_angle
-from knapsack_ga.models import GAParams, GenerationStats, Item, RepairMethod, SelectionTrace, StopReason
+from knapsack.data_io import ColumnRole, DataFormatError, read_text_file
+from knapsack.gui.chart_widget import FitnessChart
+from knapsack.gui.import_dialog import ImportDialog
+from knapsack.gui.items_table import NAME, VALUE, WEIGHT, ItemsTable
+from knapsack.gui.main_window import MainWindow, samples_dir
+from knapsack.gui.params_panel import ParamsPanel
+from knapsack.gui.roulette_widget import FULL_TURNS, RoulettePanel, wheel_angle
+from knapsack.models import AlgorithmParams, GenerationStats, Item, RepairMethod, SelectionTrace, StopReason
 
 SAMPLES = Path(__file__).resolve().parent.parent.parent / "samples"
 
@@ -248,7 +248,7 @@ def test_enter_in_last_row_adds_row(qtbot):
 def test_params_panel_defaults_and_values(qtbot):
     panel = ParamsPanel()
     qtbot.addWidget(panel)
-    assert panel.get_params() == GAParams()
+    assert panel.get_params() == AlgorithmParams()
 
     panel.mutation.lineEdit().setText("0,05")  # przecinek dziesiętny
     panel.mutation.interpretText()
@@ -260,7 +260,7 @@ def test_params_panel_defaults_and_values(qtbot):
     assert params.seed == 42
 
     panel.restore_defaults()
-    assert panel.get_params() == GAParams()
+    assert panel.get_params() == AlgorithmParams()
 
 
 def test_chart_series_optimum_and_png(qtbot, tmp_path):
@@ -342,7 +342,7 @@ def test_roulette_tab_receives_selection_of_the_run(qtbot, window, monkeypatch):
 
     assert window.roulette.generation.maximum() == result.generations_run - 1  # koło z pokoleń 0 … G-1
     window.roulette.skip_animation()
-    assert len(window.roulette.selected_so_far()) == GAParams().population_size
+    assert len(window.roulette.selected_so_far()) == AlgorithmParams().population_size
 
     window.load_problem(window.read_problem())  # zmiana danych — wynik i koło znikają
     assert not window.roulette.generation.isEnabled()

@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from knapsack_ga.data_io import parse_items_text, read_text_file
-from knapsack_ga.exact import can_solve_exact, solve_exact
-from knapsack_ga.ga.engine import run_ga
-from knapsack_ga.ga.fitness import is_feasible, total_value, total_weight
-from knapsack_ga.ga.selection import cumulative_sums
-from knapsack_ga.models import (
-    GAParams,
+from knapsack.data_io import parse_items_text, read_text_file
+from knapsack.exact import can_solve_exact, solve_exact
+from knapsack.genetic.engine import run_algorithm
+from knapsack.genetic.fitness import is_feasible, total_value, total_weight
+from knapsack.genetic.selection import cumulative_sums
+from knapsack.models import (
+    AlgorithmParams,
     Item,
     KnapsackProblem,
     MutationMethod,
@@ -73,7 +73,7 @@ def test_exact_solution_rounds_fractional_capacity_down():
 @pytest.mark.parametrize("file_name", ALL_SAMPLES)
 def test_result_is_feasible_and_consistent(file_name):
     problem = load_problem(file_name)
-    result = run_ga(problem, GAParams(seed=1, max_generations=200))
+    result = run_algorithm(problem, AlgorithmParams(seed=1, max_generations=200))
     chromosome = list(result.chromosome)
 
     assert is_feasible(chromosome, problem)
@@ -84,7 +84,7 @@ def test_result_is_feasible_and_consistent(file_name):
 
 
 def test_best_so_far_never_decreases_and_equals_result():
-    result = run_ga(load_problem("random-50-items.csv"), GAParams(seed=3))
+    result = run_algorithm(load_problem("random-50-items.csv"), AlgorithmParams(seed=3))
     best_so_far = [stats.best_so_far for stats in result.history]
 
     assert best_so_far == sorted(best_so_far)
@@ -94,12 +94,12 @@ def test_best_so_far_never_decreases_and_equals_result():
 
 def test_small_problems_reach_optimum():
     for file_name, value, _ in OPTIMA[:3]:
-        assert run_ga(load_problem(file_name), GAParams(seed=1)).total_value == value
+        assert run_algorithm(load_problem(file_name), AlgorithmParams(seed=1)).total_value == value
 
 
 def test_edge_cases():
-    too_heavy = run_ga(load_problem("edge-all-too-heavy.csv"), GAParams(seed=1))
-    all_fit = run_ga(load_problem("edge-all-fit.csv"), GAParams(seed=1))
+    too_heavy = run_algorithm(load_problem("edge-all-too-heavy.csv"), AlgorithmParams(seed=1))
+    all_fit = run_algorithm(load_problem("edge-all-fit.csv"), AlgorithmParams(seed=1))
 
     assert too_heavy.total_value == 0
     assert too_heavy.selected_items == ()
@@ -111,8 +111,8 @@ def test_edge_cases():
 
 def test_same_seed_gives_identical_run():
     problem = load_problem("rosetta-22-items.csv")
-    first = run_ga(problem, GAParams(seed=42))
-    second = run_ga(problem, GAParams(seed=42))
+    first = run_algorithm(problem, AlgorithmParams(seed=42))
+    second = run_algorithm(problem, AlgorithmParams(seed=42))
 
     assert first.chromosome == second.chromosome
     assert first.history == second.history
@@ -120,8 +120,8 @@ def test_same_seed_gives_identical_run():
 
 def test_random_seed_is_reported_and_reproduces_the_run():
     problem = load_problem("p07-15-items.csv")
-    first = run_ga(problem, GAParams(seed=None))
-    second = run_ga(problem, GAParams(seed=first.seed))
+    first = run_algorithm(problem, AlgorithmParams(seed=None))
+    second = run_algorithm(problem, AlgorithmParams(seed=first.seed))
     assert first.history == second.history
 
 
@@ -131,9 +131,9 @@ def test_random_seed_is_reported_and_reproduces_the_run():
 def test_stop_reasons():
     problem = load_problem("p01-10-items.csv")
 
-    stagnation = run_ga(problem, GAParams(seed=1, stagnation_limit=1, max_generations=1000))
-    limit = run_ga(problem, GAParams(seed=1, stagnation_limit=1000, max_generations=5))
-    cancelled = run_ga(problem, GAParams(seed=1), should_stop=lambda: True)
+    stagnation = run_algorithm(problem, AlgorithmParams(seed=1, stagnation_limit=1, max_generations=1000))
+    limit = run_algorithm(problem, AlgorithmParams(seed=1, stagnation_limit=1000, max_generations=5))
+    cancelled = run_algorithm(problem, AlgorithmParams(seed=1), should_stop=lambda: True)
 
     assert stagnation.stop_reason is StopReason.STAGNATION
     assert (limit.stop_reason, limit.generations_run) == (StopReason.MAX_GENERATIONS, 5)
@@ -141,14 +141,14 @@ def test_stop_reasons():
 
 
 def test_stagnation_stops_exactly_after_limit():
-    result = run_ga(load_problem("p07-15-items.csv"), GAParams(seed=1, stagnation_limit=30))
+    result = run_algorithm(load_problem("p07-15-items.csv"), AlgorithmParams(seed=1, stagnation_limit=30))
     assert result.stop_reason is StopReason.STAGNATION
     assert result.generations_run - result.found_in_generation == 30
 
 
 def test_callbacks_receive_every_generation():
     received = []
-    result = run_ga(load_problem("p01-10-items.csv"), GAParams(seed=1), on_generation=received.append)
+    result = run_algorithm(load_problem("p01-10-items.csv"), AlgorithmParams(seed=1), on_generation=received.append)
     assert tuple(received) == result.history
 
 
@@ -157,8 +157,8 @@ def test_callbacks_receive_every_generation():
 
 def test_selection_trace_can_be_replayed():
     traces: list[SelectionTrace] = []
-    params = GAParams(seed=5, population_size=20)
-    result = run_ga(load_problem("rosetta-22-items.csv"), params, on_selection=traces.append)
+    params = AlgorithmParams(seed=5, population_size=20)
+    result = run_algorithm(load_problem("rosetta-22-items.csv"), params, on_selection=traces.append)
 
     assert len(traces) == result.generations_run
     assert [trace.generation for trace in traces] == list(range(result.generations_run))
@@ -172,12 +172,12 @@ def test_selection_trace_can_be_replayed():
 @pytest.mark.parametrize("file_name", ALL_SAMPLES)
 def test_greedy_repair_result_is_feasible_and_reproducible(file_name):
     problem = load_problem(file_name)
-    params = GAParams(seed=3, repair_method=RepairMethod.GREEDY, max_generations=50)
-    result = run_ga(problem, params)
+    params = AlgorithmParams(seed=3, repair_method=RepairMethod.GREEDY, max_generations=50)
+    result = run_algorithm(problem, params)
 
     assert is_feasible(list(result.chromosome), problem)
     assert result.total_value == total_value(list(result.chromosome), problem)
-    again = run_ga(problem, params)
+    again = run_algorithm(problem, params)
     assert (again.chromosome, again.history) == (result.chromosome, result.history)
 
 
@@ -188,7 +188,7 @@ def genes(bits: str) -> list[int]:
     return [int(bit) for bit in bits]
 
 
-def check_step(step: StepTrace, problem: KnapsackProblem, params: GAParams) -> None:
+def check_step(step: StepTrace, problem: KnapsackProblem, params: AlgorithmParams) -> None:
     """Każdy etap zapisu wynika z poprzedniego — tak, jak pokazuje go widok."""
     parents = [step.population[index] for index in step.selected]
     assert [step.fitnesses[index] for index in step.selected] == [
@@ -222,7 +222,7 @@ def check_step(step: StepTrace, problem: KnapsackProblem, params: GAParams) -> N
 @pytest.mark.parametrize("repair_method", list(RepairMethod))
 def test_step_traces_reproduce_every_stage_without_changing_the_run(mutation_method, repair_method):
     problem = load_problem("p02-5-items.csv")
-    params = GAParams(
+    params = AlgorithmParams(
         seed=4,
         population_size=7,  # nieparzyste — ostatni rodzic bez pary
         max_generations=30,
@@ -231,8 +231,8 @@ def test_step_traces_reproduce_every_stage_without_changing_the_run(mutation_met
         repair_method=repair_method,
     )
     steps: list[StepTrace] = []
-    traced = run_ga(problem, params, on_steps=steps.append)
-    plain = run_ga(problem, params)
+    traced = run_algorithm(problem, params, on_steps=steps.append)
+    plain = run_algorithm(problem, params)
 
     assert (traced.chromosome, traced.history) == (plain.chromosome, plain.history)  # zapis nie zmienia przebiegu
     assert [step.generation for step in steps] == list(range(30))

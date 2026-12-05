@@ -5,7 +5,7 @@ from collections import Counter
 
 import pytest
 
-from knapsack_ga.ga.selection import cumulative_sums, roulette_wheel_selection, spin_wheel
+from knapsack.genetic.selection import cumulative_sums, roulette_wheel_selection, spin_wheel
 
 
 def test_cumulative_sums_are_slice_boundaries():

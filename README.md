@@ -6,6 +6,18 @@ Aplikacja okienkowa rozwiązująca dyskretny problem plecakowy (0/1) podstawowym
 Użytkownik podaje dowolną liczbę przedmiotów (waga, wartość) i pojemność plecaka, a program zwraca
 listę przedmiotów, które mają trafić do plecaka, ich łączną wartość i wagę plecaka.
 
+## Pobranie (bez instalowania Pythona)
+
+Gotowy program dla Windows jest w zakładce [Releases](../../releases/latest):
+
+- `ProblemPlecakowy.exe` — jeden plik: pobrać i uruchomić dwukrotnym kliknięciem
+  (start trwa kilka sekund, bo program rozpakowuje się przy każdym uruchomieniu),
+- `ProblemPlecakowy.zip` — folder z programem i przykładowymi danymi: rozpakować i uruchomić
+  `ProblemPlecakowy.exe`; uruchamia się szybciej.
+
+Przy pierwszym uruchomieniu Windows może pokazać ostrzeżenie SmartScreen: „Więcej informacji” →
+„Uruchom mimo to”.
+
 ## Funkcje
 
 - wprowadzanie przedmiotów w tabeli albo import tekstu lub pliku (CSV, TXT) w różnych układach,
@@ -54,13 +66,13 @@ zanim znalazł dobre rozwiązanie dla większych zbiorów.
 ## Struktura projektu
 
 ```
-knapsack_ga/
+knapsack/
     models.py         struktury danych (przedmiot, problem, parametry, wynik)
     data_io.py        import danych z tekstu i plików, zapis CSV
     validation.py     sprawdzenie danych i parametrów
     exact.py          rozwiązanie dokładne (programowanie dynamiczne) do porównania
     background.py     uruchomienie algorytmu w osobnym procesie
-    ga/               algorytm genetyczny — po jednym module na etap
+    genetic/          algorytm genetyczny — po jednym module na etap
         population.py  fitness.py  selection.py  crossover.py
         mutation.py  repair.py  stopping.py  engine.py (główna pętla)
     gui/              interfejs PyQt6
@@ -81,16 +93,17 @@ python -m venv .venv
 ## Uruchomienie
 
 ```
-.venv\Scripts\python.exe -m knapsack_ga
+.venv\Scripts\python.exe -m knapsack
 ```
 
-Wersja dla komputera bez Pythona:
+Zbudowanie wersji .exe (te same pliki co w Releases):
 
 ```
 .venv\Scripts\python.exe scripts\build_exe.py
 ```
 
-Powstaje folder `dist\ProblemPlecakowy\` z plikiem `ProblemPlecakowy.exe` i katalogiem `samples\`.
+W katalogu `dist\` powstają `ProblemPlecakowy.exe` (jeden plik) oraz folder `ProblemPlecakowy\`
+z programem i katalogiem `samples\`, spakowany też do `ProblemPlecakowy.zip`.
 `ProblemPlecakowy.exe --autotest` sprawdza, czy program działa na danym komputerze (kod wyjścia 0 —
 poprawnie).
 

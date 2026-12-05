@@ -4,17 +4,17 @@ import random
 import time
 from collections.abc import Callable
 
-from knapsack_ga.ga.crossover import crossover_population
-from knapsack_ga.ga.fitness import fitness, total_weight
-from knapsack_ga.ga.mutation import MUTATIONS
-from knapsack_ga.ga.population import initial_population
-from knapsack_ga.ga.repair import make_repair
-from knapsack_ga.ga.selection import roulette_wheel_selection
-from knapsack_ga.ga.stopping import StopCondition
-from knapsack_ga.models import (
+from knapsack.genetic.crossover import crossover_population
+from knapsack.genetic.fitness import fitness, total_weight
+from knapsack.genetic.mutation import MUTATIONS
+from knapsack.genetic.population import initial_population
+from knapsack.genetic.repair import make_repair
+from knapsack.genetic.selection import roulette_wheel_selection
+from knapsack.genetic.stopping import StopCondition
+from knapsack.models import (
+    AlgorithmParams,
+    AlgorithmResult,
     Chromosome,
-    GAParams,
-    GAResult,
     GenerationStats,
     KnapsackProblem,
     MutationTrace,
@@ -49,15 +49,15 @@ def _best_index(fitnesses: list[float]) -> int:
     return max(range(len(fitnesses)), key=fitnesses.__getitem__)
 
 
-def run_ga(  # noqa: PLR0913 — dane, parametry i cztery opcjonalne funkcje zwrotne (tylko z nazwy)
+def run_algorithm(  # noqa: PLR0913 — dane, parametry i cztery opcjonalne funkcje zwrotne (tylko z nazwy)
     problem: KnapsackProblem,
-    params: GAParams,
+    params: AlgorithmParams,
     *,  # funkcje zwrotne tylko z nazwy
     on_generation: Callable[[GenerationStats], None] | None = None,
     on_selection: Callable[[SelectionTrace], None] | None = None,
     should_stop: Callable[[], bool] | None = None,
     on_steps: Callable[[StepTrace], bool | None] | None = None,
-) -> GAResult:
+) -> AlgorithmResult:
     """Uruchamia algorytm genetyczny i zwraca najlepszego znalezionego osobnika.
 
     Jedno pokolenie: selekcja (koło ruletki) -> krzyżowanie jednopunktowe -> mutacja -> naprawa ->
@@ -162,7 +162,7 @@ def run_ga(  # noqa: PLR0913 — dane, parametry i cztery opcjonalne funkcje zwr
             on_generation(history[-1])
         stop_reason = stop_condition.update(improved)  # warunek zatrzymania
 
-    return GAResult(
+    return AlgorithmResult(
         chromosome=tuple(best_chromosome),
         selected_items=tuple(item for gene, item in zip(best_chromosome, problem.items, strict=True) if gene == 1),
         total_value=best_value,

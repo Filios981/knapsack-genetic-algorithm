@@ -1,8 +1,8 @@
-from knapsack_ga.models import GAParams, KnapsackProblem, MutationMethod
+from knapsack.models import AlgorithmParams, KnapsackProblem, MutationMethod
 
 
 def test_default_params_match_assignment():
-    params = GAParams()
+    params = AlgorithmParams()
 
     assert params.crossover_prob == 0.8
     assert params.mutation_prob == 0.2

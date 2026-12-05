@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from knapsack_ga.data_io import (
+from knapsack.data_io import (
     ColumnRole,
     DataFormatError,
     build_items,
@@ -18,7 +18,7 @@ from knapsack_ga.data_io import (
     save_csv,
     transpose,
 )
-from knapsack_ga.models import Item, KnapsackProblem
+from knapsack.models import Item, KnapsackProblem
 
 # Dane zbioru p02-5-items.csv (P02) — te same dane zawierają też pliki format-*.
 S01_PAIRS = [(12, 24), (7, 13), (11, 23), (8, 15), (9, 16)]

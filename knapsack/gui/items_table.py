@@ -12,8 +12,8 @@ from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QBrush, QColor, QKeyEvent
 from PyQt6.QtWidgets import QAbstractItemView, QHeaderView, QTableWidget, QTableWidgetItem, QWidget
 
-from knapsack_ga.data_io import DataFormatError, format_number, parse_number
-from knapsack_ga.models import Item
+from knapsack.data_io import DataFormatError, format_number, parse_number
+from knapsack.models import Item
 
 COLUMNS = ("Nr", "Nazwa", "Waga", "Wartość")
 NUMBER, NAME, WEIGHT, VALUE = range(len(COLUMNS))

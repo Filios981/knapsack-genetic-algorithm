@@ -1,7 +1,7 @@
 """Testy warunku zatrzymania."""
 
-from knapsack_ga.ga.stopping import StopCondition
-from knapsack_ga.models import StopReason
+from knapsack.genetic.stopping import StopCondition
+from knapsack.models import StopReason
 
 
 def run(condition: StopCondition, improvements: list[bool]) -> list[StopReason | None]:

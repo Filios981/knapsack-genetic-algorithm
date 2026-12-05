@@ -3,8 +3,8 @@
 import random
 from collections.abc import Callable
 
-from knapsack_ga.ga.repair import repair
-from knapsack_ga.models import Chromosome, KnapsackProblem
+from knapsack.genetic.repair import repair
+from knapsack.models import Chromosome, KnapsackProblem
 
 
 def random_chromosome(length: int, rng: random.Random) -> Chromosome:
@@ -20,8 +20,8 @@ def initial_population(
 ) -> list[Chromosome]:
     """Utworzenie `size` losowych chromosomów i naprawa niedopuszczalnych (pierwsze sprawdzenie ograniczenia).
 
-    `repair_chromosome` — funkcja naprawy (`repair.make_repair`; `run_ga` przekazuje ją według
-    `GAParams.repair_method`); bez podania — naprawa losowa.
+    `repair_chromosome` — funkcja naprawy (`repair.make_repair`; `run_algorithm` przekazuje ją według
+    `AlgorithmParams.repair_method`); bez podania — naprawa losowa.
     """
     if repair_chromosome is None:
         return [repair(random_chromosome(problem.size, rng), problem, rng) for _ in range(size)]

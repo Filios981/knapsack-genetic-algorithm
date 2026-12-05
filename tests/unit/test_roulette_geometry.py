@@ -3,8 +3,8 @@ liczby losowe i granice wycinków w procentach jak w przykładzie z zajęć."""
 
 import pytest
 
-from knapsack_ga.ga.selection import cumulative_sums, spin_wheel
-from knapsack_ga.gui.roulette_widget import boundary_labels, draw_percent, slice_bounds, slice_widths, wheel_angle
+from knapsack.genetic.selection import cumulative_sums, spin_wheel
+from knapsack.gui.roulette_widget import boundary_labels, draw_percent, slice_bounds, slice_widths, wheel_angle
 
 
 class FixedRandom:

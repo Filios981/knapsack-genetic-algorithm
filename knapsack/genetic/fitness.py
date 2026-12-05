@@ -1,6 +1,6 @@
 """Waga, wartość, dopuszczalność i przystosowanie osobnika."""
 
-from knapsack_ga.models import Chromosome, KnapsackProblem
+from knapsack.models import Chromosome, KnapsackProblem
 
 # Sumy wag niecałkowitych mogą mieć błąd zaokrąglenia (0.1 + 0.2 != 0.3).
 WEIGHT_TOLERANCE = 1e-9

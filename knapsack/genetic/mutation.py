@@ -3,7 +3,7 @@
 import random
 from collections.abc import Callable
 
-from knapsack_ga.models import Chromosome, MutationMethod, MutationTrace
+from knapsack.models import Chromosome, MutationMethod, MutationTrace
 
 
 def mutate_individual(

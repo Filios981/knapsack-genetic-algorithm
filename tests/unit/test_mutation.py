@@ -4,8 +4,8 @@ import random
 
 import pytest
 
-from knapsack_ga.ga.mutation import MUTATIONS, mutate_each_gene, mutate_individual
-from knapsack_ga.models import MutationMethod
+from knapsack.genetic.mutation import MUTATIONS, mutate_each_gene, mutate_individual
+from knapsack.models import MutationMethod
 
 # --- Mutacja na gen (opcja) -----------------------------------------------------------------------
 

@@ -41,7 +41,7 @@ class MutationMethod(Enum):
 
 
 @dataclass(frozen=True)
-class GAParams:
+class AlgorithmParams:
     population_size: int = 100  # N
     crossover_prob: float = 0.8  # p_c, wymagane w zadaniu
     mutation_prob: float = 0.2  # p_m, wymagane w zadaniu
@@ -114,7 +114,7 @@ class StopReason(Enum):
 
 
 @dataclass(frozen=True)
-class GAResult:
+class AlgorithmResult:
     chromosome: tuple[int, ...]  # najlepszy znaleziony osobnik
     selected_items: tuple[Item, ...]
     total_value: float

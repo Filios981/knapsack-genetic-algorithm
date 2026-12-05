@@ -2,8 +2,8 @@
 
 import pytest
 
-from knapsack_ga.models import GAParams, Item, KnapsackProblem
-from knapsack_ga.validation import validate_params, validate_problem
+from knapsack.models import AlgorithmParams, Item, KnapsackProblem
+from knapsack.validation import validate_params, validate_problem
 
 
 def problem(*weights_values: tuple[float, float], capacity: float = 10) -> KnapsackProblem:
@@ -55,17 +55,17 @@ def test_warning_when_all_items_fit():
 
 
 def test_default_params_are_valid():
-    assert validate_params(GAParams()) == []
+    assert validate_params(AlgorithmParams()) == []
 
 
 @pytest.mark.parametrize(
     "params",
     [
-        GAParams(population_size=1),
-        GAParams(crossover_prob=1.1),
-        GAParams(mutation_prob=-0.1),
-        GAParams(max_generations=0),
-        GAParams(stagnation_limit=0),
+        AlgorithmParams(population_size=1),
+        AlgorithmParams(crossover_prob=1.1),
+        AlgorithmParams(mutation_prob=-0.1),
+        AlgorithmParams(max_generations=0),
+        AlgorithmParams(stagnation_limit=0),
     ],
 )
 def test_params_out_of_range(params):

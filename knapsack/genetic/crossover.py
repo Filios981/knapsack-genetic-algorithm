@@ -2,7 +2,7 @@
 
 import random
 
-from knapsack_ga.models import Chromosome, PairTrace
+from knapsack.models import Chromosome, PairTrace
 
 
 def one_point_crossover(
